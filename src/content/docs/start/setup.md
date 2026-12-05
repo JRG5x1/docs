@@ -10,7 +10,7 @@ On Jibo, open **Settings → More Settings**. It shows his address (like `192.16
 Open `http://<jibo-ip>:8123` in a browser. That's **BEacon**. Check the version on its **Status** page: you need **3.2.0** or newer.
 
 :::caution
-BEacon has no login. It's meant for your home network only, so never forward port 8123 to the internet.
+BEacon has no login, and it only works on your home network so that nobody outside your home can access your Jibo. Never forward port 8123 to the internet.
 :::
 
 ## 2. Tools on your computer

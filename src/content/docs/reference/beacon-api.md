@@ -38,7 +38,7 @@ Some errors add a `detail` string, for example the permissions list on a skill u
 
 **Body size limits.** JSON bodies default to 1 MB; most endpoints set a smaller one (4 KB for simple settings, 8 KB for Agent Mode, 64 KB for skill settings, 128 KB for the menu). ZIP uploads are limited to 32 MB. Other upload limits are listed with each endpoint.
 
-**No login.** BEacon has no accounts and no login. Anyone who can reach port 8123 can use the API, so BEacon is meant for your home network only. Do not forward or expose port 8123 to the internet.
+**No login.** BEacon has no accounts and no login. Anyone who can reach port 8123 can use the API, so BEacon only works on your home network: that way nobody outside your home can access your Jibo. Do not forward or expose port 8123 to the internet.
 
 Two checks still apply:
 
