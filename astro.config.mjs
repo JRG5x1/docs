@@ -7,7 +7,7 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: '5x1 Developers',
-			logo: { src: './src/logo.svg' },
+			logo: { src: './src/logo.svg', replacesTitle: true },
 			favicon: '/logo.svg',
 			customCss: ['./src/styles/5x1.css'],
 			social: [

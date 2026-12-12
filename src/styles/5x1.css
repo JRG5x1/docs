@@ -1,28 +1,106 @@
-/* 5x1.com colours (from 5x1.com/styles.css) */
+/* 5x1 BEcosystem sticker design (from 5x1.com/styles.css): navy and Jibo blue, the rounded
+   BE face for headings, pill buttons and the stickers' solid drop under cards. */
+@font-face {
+	font-family: 'BE Rounded';
+	src: url('/brand/BERounded.ttf') format('truetype');
+	font-weight: 800;
+	font-display: swap;
+}
 :root {
-	--sl-color-accent-low: #0e2a1c;
-	--sl-color-accent: #29d780;
-	--sl-color-accent-high: #b9f5d6;
-	--sl-color-white: #eef1ec;
-	--sl-color-gray-1: #dfe5e0;
-	--sl-color-gray-2: #b0bbb2;
-	--sl-color-gray-3: #8b968d;
-	--sl-color-gray-4: #4f5a52;
-	--sl-color-gray-5: #303b33;
-	--sl-color-gray-6: #161c18;
-	--sl-color-black: #111513;
+	--x-round: 'BE Rounded', 'Arial Rounded MT Bold', var(--sl-font-system);
+	--x-main: #0a9ed8;
+	--x-deep: #0070a8;
+	--x-drop: #061620;
+	--x-panel: #112d3d;
+	--x-line: #1d4558;
+	--sl-color-accent-low: #0c3a50;
+	--sl-color-accent: #0a9ed8;
+	--sl-color-accent-high: #2cc7f2;
+	--sl-color-white: #eaf6fb;
+	--sl-color-gray-1: #d3e8f1;
+	--sl-color-gray-2: #a9c6d4;
+	--sl-color-gray-3: #7fa3b4;
+	--sl-color-gray-4: #3d6c80;
+	--sl-color-gray-5: #1d4558;
+	--sl-color-gray-6: #112d3d;
+	--sl-color-black: #0b1f2b;
 }
 :root[data-theme='light'] {
-	--sl-color-accent-low: #c9f3dc;
-	--sl-color-accent: #0f8a4f;
-	--sl-color-accent-high: #0b4f2e;
-	--sl-color-white: #111513;
-	--sl-color-gray-1: #161c18;
-	--sl-color-gray-2: #303b33;
-	--sl-color-gray-3: #4f5a52;
-	--sl-color-gray-4: #8b968d;
-	--sl-color-gray-5: #c5cec7;
-	--sl-color-gray-6: #eef1ec;
-	--sl-color-gray-7: #f6f8f6;
+	--x-drop: #c3dde8;
+	--x-panel: #f2f9fc;
+	--x-line: #c3dde8;
+	--sl-color-accent-low: #d3f1fb;
+	--sl-color-accent: #0070a8;
+	--sl-color-accent-high: #004a70;
+	--sl-color-white: #0b1f2b;
+	--sl-color-gray-1: #133040;
+	--sl-color-gray-2: #2a4a5a;
+	--sl-color-gray-3: #4f7385;
+	--sl-color-gray-4: #8fb0bf;
+	--sl-color-gray-5: #c3dde8;
+	--sl-color-gray-6: #e3f1f7;
+	--sl-color-gray-7: #f2f9fc;
 	--sl-color-black: #ffffff;
 }
+
+/* Headings and the site title in the rounded face, h1/h2 with the deep blue drop */
+:is(h1, h2, h3, h4, .site-title, .card .title, .sl-link-card .title, .starlight-aside__title, .sl-link-button) {
+	font-family: var(--x-round);
+	font-weight: 800;
+	letter-spacing: 0;
+}
+:is(.sl-markdown-content h2, h1#_top, .hero h1) { text-shadow: 0 4px 0 var(--x-deep); }
+:root[data-theme='light'] :is(.sl-markdown-content h2, h1#_top, .hero h1) { text-shadow: 0 3px 0 #8fdcf6; }
+
+/* Header: blue robot logo, then the 5x1 sticker and "Developers" (the real title stays for screen readers) */
+.site-title { gap: 0.6rem; color: var(--sl-color-white); }
+.site-title img { height: 2.25rem; }
+.site-title::after {
+	content: 'Developers' / '';
+	padding-left: 4.3rem;
+	background: url('/brand/5x1-sticker.png') left center / auto 2.1rem no-repeat;
+	line-height: 2.25rem;
+}
+header.header { border-bottom: 2px solid var(--x-line); }
+
+/* Pill buttons with the sticker drop (hero actions and LinkButton) */
+.sl-link-button {
+	border-width: 2px;
+	padding: 0.8rem 1.4rem;
+	transition: transform 0.08s, box-shadow 0.08s;
+}
+.sl-link-button.primary {
+	background: var(--x-main);
+	border-color: var(--x-main);
+	color: #fff;
+	box-shadow: 0 5px 0 var(--x-deep);
+}
+.sl-link-button.primary:hover { background: #18aee8; border-color: #18aee8; color: #fff; }
+.sl-link-button:is(.secondary, .minimal) {
+	background: var(--x-panel);
+	border-color: var(--x-line);
+	color: var(--sl-color-white);
+	padding-inline: 1.4rem;
+	box-shadow: 0 5px 0 var(--x-drop);
+}
+.sl-link-button:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--x-deep); }
+
+/* Cards, link cards and asides: rounded panels with the drop */
+:is(.card, .sl-link-card, .pagination-links a) {
+	background: var(--x-panel);
+	border: 2px solid var(--x-line);
+	border-radius: 24px;
+	box-shadow: 0 7px 0 var(--x-drop);
+}
+.card { --sl-card-border: var(--x-main) !important; --sl-card-bg: var(--sl-color-accent-low) !important; }
+.card .icon { border-radius: 50%; padding: 0.3em; color: var(--sl-color-accent-high); }
+.sl-link-card:hover { border-color: var(--x-main); background: var(--x-panel); }
+.starlight-aside {
+	border: 2px solid var(--sl-color-asides-border);
+	border-radius: 20px;
+	box-shadow: 0 6px 0 var(--x-drop);
+}
+.starlight-aside--note { --sl-color-asides-border: var(--x-main); --sl-color-asides-text-accent: var(--sl-color-accent-high); background-color: var(--sl-color-accent-low); }
+.starlight-aside--tip { --sl-color-asides-border: #8fdcf6; --sl-color-asides-text-accent: var(--sl-color-accent-high); background-color: var(--sl-color-accent-low); }
+.pagination-links a:hover { border-color: var(--x-main); }
+.expressive-code .frame { border-radius: 14px; overflow: hidden; }
